@@ -149,6 +149,23 @@ describe('Metadata', function () {
       })
     })
 
+    it('ignores tags that are empty or only contain spaces', function () {
+      const exiftool = fixtures.exiftool()
+      exiftool.EXIF.ImageDescription = '                               '
+      exiftool.IPTC.Headline = ''
+      exiftool.XMP.Description = '                               '
+      exiftool.XMP.Title = 'Loch Ossian'
+      const meta = new Metadata(exiftool, { caption: ' ' })
+      should(meta.caption).eql('Loch Ossian')
+    })
+
+    it('is undefined when all tags are blank', function () {
+      const exiftool = fixtures.exiftool()
+      exiftool.EXIF.ImageDescription = '   '
+      const meta = new Metadata(exiftool)
+      should(meta.caption).eql(undefined)
+    })
+
     it('can be read from Picasa', function () {
       const exiftool = fixtures.exiftool()
       const picasa = { caption: 'some caption' }

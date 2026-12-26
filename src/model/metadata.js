@@ -79,14 +79,18 @@ function getFilenameDate (exif) {
 }
 
 function caption (exif, picasa) {
-  return picasaValue(picasa, 'caption') ||
-    tagValue(exif, 'EXIF', 'ImageDescription') ||
-    tagValue(exif, 'IPTC', 'Caption-Abstract') ||
-    tagValue(exif, 'IPTC', 'Headline') ||
-    tagValue(exif, 'XMP', 'Description') ||
-    tagValue(exif, 'XMP', 'Title') ||
-    tagValue(exif, 'XMP', 'Label') ||
+  const sources = [
+    picasaValue(picasa, 'caption'),
+    tagValue(exif, 'EXIF', 'ImageDescription'),
+    tagValue(exif, 'IPTC', 'Caption-Abstract'),
+    tagValue(exif, 'IPTC', 'Headline'),
+    tagValue(exif, 'XMP', 'Description'),
+    tagValue(exif, 'XMP', 'Title'),
+    tagValue(exif, 'XMP', 'Label'),
     tagValue(exif, 'QuickTime', 'Title')
+  ]
+  // some cameras fill the description with spaces
+  return sources.find(value => value && String(value).trim() !== '')
 }
 
 function keywords (exif, picasa) {
